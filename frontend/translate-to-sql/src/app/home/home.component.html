@@ -1,0 +1,32 @@
+<div class="home-container">
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+
+    <div class="home-content">
+        <svg class="arc-title" viewBox="0 0 600 160" role="img" aria-label="Translate Text to SQL">
+        <defs>
+            <linearGradient id="titleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6a11cb" />
+                <stop offset="50%" stop-color="#2575fc" />
+                <stop offset="100%" stop-color="#00c6ff" />
+            </linearGradient>
+            <path
+                id="arcPath"
+                d="M 40,140 Q 300,10 560,140"
+                fill="none"
+            />
+        </defs>
+        <text class="arc-text" text-anchor="middle">
+        <textPath href="#arcPath" startOffset="50%">
+          Translate Text to SQL
+        </textPath>
+        </text>
+        </svg>
+        <p class="welcome-text">Bienvenue</p>    
+        <div class="espace"></div>
+        <button class="connect-btn" (click)="onConnect()">
+                 Connectez-Vous
+        </button>
+    </div>
+    
+</div>

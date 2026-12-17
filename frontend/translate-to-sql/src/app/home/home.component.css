@@ -1,0 +1,110 @@
+:host {
+  display: block;
+  height: 100vh;
+}
+
+.home-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #0ea5e9 100%);
+}
+
+/* Formes décoratives floues */
+.bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.bg-shape-1 {
+  width: 400px;
+  height: 400px;
+  background: #a855f7;
+  top: -120px;
+  left: -100px;
+}
+
+.bg-shape-2 {
+  width: 450px;
+  height: 450px;
+  background: #22d3ee;
+  bottom: -150px;
+  right: -120px;
+}
+
+/* Contenu centré au-dessus des formes */
+.home-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Titre en arc */
+.arc-title {
+  width: 560px;
+  max-width: 90vw;
+  height: auto;
+  overflow: visible;
+}
+
+.arc-text {
+  font-size: 38px;
+  font-weight: 700;
+  fill: url(#titleGradient);
+  letter-spacing: 1px;
+}
+
+/* Texte de bienvenue */
+.welcome-text {
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0;
+  opacity: 0;
+  animation: fadeIn 1s ease 0.3s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 0.9;
+  }
+}
+
+/* Bouton */
+.connect-btn {
+  padding: 0.9rem 2.4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(37, 117, 252, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.espace {
+    margin-top: 100px;
+}
+
+.connect-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(37, 117, 252, 0.65);
+  filter: brightness(1.1);
+}
+
+.connect-btn:active {
+  transform: translateY(-1px);
+}
