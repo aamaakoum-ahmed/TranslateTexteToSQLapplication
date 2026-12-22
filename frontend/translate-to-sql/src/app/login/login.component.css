@@ -142,3 +142,22 @@
   background: rgba(255, 255, 255, 0.22);
   transform: translateY(-2px);
 }
+
+.loading-card { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.spinner {
+  width: 64px; height: 64px; border: 7px solid rgba(255,255,255,0.18);
+  border-top-color: #22d3ee; border-right-color: #a855f7;
+  border-radius: 50%; animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { color: rgba(255,255,255,0.85); font-size: 1rem; margin: 0; }
+
+.success-card { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; text-align: center; }
+.success-icon { font-size: 4rem; line-height: 1; }
+.success-title { font-size: 1.9rem; font-weight: 700; color: #4ade80; margin: 0; }
+.success-subtitle { font-size: 1rem; color: rgba(255,255,255,0.85); margin: 0; }
+
+.error-card { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+.error-icon { font-size: 3.5rem; line-height: 1; }
+.error-title { font-size: 1.6rem; font-weight: 700; color: #f87171; margin: 0; }
+.error-card .error-message { color: #fca5a5; font-size: 0.95rem; margin: 0; }

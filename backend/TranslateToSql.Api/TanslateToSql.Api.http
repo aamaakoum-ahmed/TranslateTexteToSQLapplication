@@ -1,0 +1,6 @@
+@TanslateToSql.Api_HostAddress = http://localhost:5047
+
+GET {{TanslateToSql.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

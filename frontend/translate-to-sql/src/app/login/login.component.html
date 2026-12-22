@@ -2,42 +2,44 @@
   <div class="bg-shape bg-shape-1"></div>
   <div class="bg-shape bg-shape-2"></div>
 
-  <div class="login-card">
+  <!-- 1. Formulaire -->
+  <div class="login-card" *ngIf="state === 'idle'">
     <h2 class="login-title">Connexion</h2>
-
     <form (ngSubmit)="onValider()" novalidate>
       <div class="form-group">
         <label for="email">Adresse e-mail</label>
-        <input
-          id="email"
-          type="email"
-          name="email"
-          [(ngModel)]="email"
-          placeholder="exemple@domaine.com"
-          autocomplete="username"
-          required
-        />
+        <input id="email" type="email" name="email" [(ngModel)]="email" placeholder="exemple@domaine.com" required />
       </div>
-
       <div class="form-group">
         <label for="password">Mot de passe</label>
-        <input
-          id="password"
-          type="password"
-          name="password"
-          [(ngModel)]="password"
-          placeholder="••••••••"
-          autocomplete="current-password"
-          required
-        />
+        <input id="password" type="password" name="password" [(ngModel)]="password" placeholder="••••••••" required />
       </div>
-
       <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
-
       <div class="button-group">
         <button type="submit" class="btn btn-valider">Valider</button>
         <button type="button" class="btn btn-annuler" (click)="onAnnuler()">Annuler</button>
       </div>
     </form>
+  </div>
+
+  <!-- 2. Chargement -->
+  <div class="login-card loading-card" *ngIf="state === 'loading'">
+    <div class="spinner" role="status" aria-label="Chargement en cours"></div>
+    <p class="loading-text">Vérification de l'authentification...</p>
+  </div>
+
+  <!-- 3. Succès -->
+  <div class="login-card success-card" *ngIf="state === 'success'">
+    <div class="success-icon" aria-hidden="true">🚀</div>
+    <h2 class="success-title">Connexion réussie !</h2>
+    <p class="success-subtitle">Redirection dans {{ successCountdown }}s...</p>
+  </div>
+
+  <!-- 4. Erreur -->
+  <div class="login-card error-card" *ngIf="state === 'error'">
+    <div class="error-icon" aria-hidden="true">📡❗</div>
+    <h2 class="error-title">Échec de connexion</h2>
+    <p class="error-message">{{ errorMessage }}</p>
+    <button type="button" class="btn btn-annuler" (click)="onRevenir()">Revenir</button>
   </div>
 </div>
