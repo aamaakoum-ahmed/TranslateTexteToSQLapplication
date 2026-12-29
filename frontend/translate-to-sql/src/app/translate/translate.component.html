@@ -1,8 +1,122 @@
-<p>translate works!</p>
 <div class="translate-container">
+  <!-- Formes décoratives -->
   <div class="bg-shape bg-shape-1"></div>
   <div class="bg-shape bg-shape-2"></div>
-  <div class="translate-content">
-    <p class="dev-message">En cours de développement</p>
+
+  <!-- Barre supérieure -->
+  <header class="translate-header">
+    <!-- Bouton Historique (gauche) -->
+    <button
+      class="panel-btn history-btn"
+      type="button"
+      (click)="toggleHistory()"
+      [attr.aria-expanded]="isHistoryOpen"
+      aria-label="Afficher ou masquer l'historique"
+    >
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+      </svg>
+    </button>
+
+    <!-- Titre agrandi et stylisé -->
+    <h1 class="translate-title">Translate Text to SQL</h1>
+
+    <!-- Bouton Tables (droite) -->
+    <button
+      class="panel-btn tables-btn"
+      type="button"
+      (click)="toggleTables()"
+      [attr.aria-expanded]="isTablesOpen"
+      aria-label="Afficher ou masquer les tables"
+    >
+      <!-- Icône : grille + base de données (image 1) -->
+      <svg viewBox="0 0 48 48" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Tableau (grille) -->
+        <rect x="14" y="6" width="28" height="28" rx="4"/>
+        <line x1="14" y1="15" x2="42" y2="15"/>
+        <line x1="23" y1="15" x2="23" y2="34"/>
+        <line x1="32" y1="15" x2="32" y2="34"/>
+        <line x1="14" y1="24" x2="42" y2="24"/>
+        <!-- Base de données (cylindre) en bas à gauche -->
+        <ellipse cx="14" cy="30" rx="10" ry="4"/>
+        <path d="M4 30v10c0 2.2 4.5 4 10 4s10-1.8 10-4V30"/>
+        <path d="M4 35c0 2.2 4.5 4 10 4s10-1.8 10-4"/>
+        <path d="M4 30c0-2.2 4.5-4 10-4s10 1.8 10 4"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Panneau Historique (marge gauche) -->
+  <aside class="side-drawer left" [class.open]="isHistoryOpen">
+    <div class="drawer-header">
+      <h2>Historique</h2>
+    </div>
+    <ul class="drawer-list">
+      <li *ngFor="let conv of conversation" (click)="selectConversation(conv)">
+        <span class="conv-title">{{ conv.title }}</span>
+        <span class="conv-date">{{ conv.date }}</span>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Panneau Tables (marge droite) -->
+  <aside class="side-drawer right" [class.open]="isTablesOpen">
+    <div class="drawer-header">
+      <h2>Tables</h2>
+    </div>
+    <div class="drawer-body">
+      <p class="placeholder-note">
+        Sélection des tables à explorer (fonctionnalité à venir).
+      </p>
+    </div>
+  </aside>
+
+  <!-- Zone principale centrée -->
+  <div class="chat-wrapper">
+    <main class="chat-area">
+      <div class="chat-messages" *ngIf="messages.length > 0; else emptyState">
+        <div
+          class="message"
+          *ngFor="let msg of messages"
+          [ngClass]="msg.role === 'user' ? 'message-user' : 'message-assistant'"
+        >
+          <div class="message-bubble">{{ msg.content }}</div>
+        </div>
+
+        <div class="message message-assistant" *ngIf="isProcessing">
+          <div class="message-bubble typing">Analyse en cours…</div>
+        </div>
+      </div>
+
+      <ng-template #emptyState>
+        <div class="empty-state">
+          <p>Posez votre question en langage naturel pour générer une requête SQL.</p>
+        </div>
+      </ng-template>
+    </main>
+
+    <!-- Barre de saisie centrée -->
+    <footer class="chat-input-bar">
+      <input
+        type="text"
+        class="chat-input"
+        [(ngModel)]="userInput"
+        (keydown)="onKeydown($event)"
+        placeholder="Message ...."
+        aria-label="Votre message"
+        [disabled]="isProcessing"
+      />
+      <button
+        type="button"
+        class="send-btn"
+        (click)="onSend()"
+        [disabled]="!userInput.trim() || isProcessing"
+        aria-label="Envoyer le message"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path d="M12 4l-7 7h4v9h6v-9h4z"/>
+        </svg>
+      </button>
+    </footer>
   </div>
 </div>
