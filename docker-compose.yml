@@ -1,0 +1,55 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: pg_target
+    environment:
+      POSTGRES_USER: admin_pg
+      POSTGRES_PASSWORD: ${PG_ADMIN_PASSWORD}
+      POSTGRES_DB: demo_sql
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./Backend/Scripts/init_postgres.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - translate_net
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - translate_net
+
+  python-nlp:
+    build:
+      context: ./NlpService
+      dockerfile: Dockerfile
+    container_name: python_nlp
+    environment:
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY}
+      PG_HOST: postgres
+      PG_PORT: 5432
+      PG_DB: demo_sql
+      PG_USER: app_readonly
+      PG_PASSWORD: ${PG_READONLY_PASSWORD}
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - ollama
+    networks:
+      - translate_net
+
+volumes:
+  pg_data:
+  ollama_data:
+
+networks:
+  translate_net:
+    driver: bridge
